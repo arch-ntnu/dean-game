@@ -32,6 +32,8 @@ h1,h2,.big{font-family:var(--tt);font-weight:900;line-height:1.05;margin:0}
 @media(orientation:landscape) and (max-height:300px){#msg{padding:4px 10px 12px}#msg p{margin:3px auto!important}#msg .nx{display:none}#msg .row{margin-top:4px;gap:8px}#msg .row button,.mis{min-height:40px!important;font-size:14px!important;padding:4px 13px}#msg.rvw .rv{padding:6px 12px;font-size:13px}}
 @media(orientation:landscape) and (max-height:520px){#msg.rvw{padding-top:0}#msg.rvw>div{gap:0;margin-top:0}#msg.rvw .big,#msg.rvw .row{position:sticky;top:0;z-index:2;background:#1d1420;align-self:stretch;display:flex;align-items:center;padding:7px 0 9px;margin:0}#msg.rvw p{margin:2px 0 0!important}}
 #home #snd2{position:absolute;right:10px;top:10px;min-height:40px;font-size:13px;padding:4px 12px;background:#0007;color:#fff;box-shadow:none}.gate .ok{font-size:13px!important;white-space:nowrap}
+#skip{position:absolute;right:10px;top:8px;display:none;min-height:44px;font-size:14px;padding:4px 16px;background:#1d1420b0;color:#fff;box-shadow:none;z-index:3}.film #skip{display:block}.film #cap{display:none}
+#pre{position:absolute;left:8px;top:10px;display:grid;gap:6px}#pre button{min-height:40px;font-size:13px;padding:3px 10px;background:#7a3cf0;color:#fff}
 </style></head><body>
 <style>
 #app{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -49,7 +51,7 @@ h1,h2,.big{font-family:var(--tt);font-weight:900;line-height:1.05;margin:0}
 #cap{position:absolute;left:50%;bottom:10px;width:min(94%,560px);transform:translate(-50%,12px);opacity:0;transition:.2s;background:#1d1420e8;border-left:0;padding:8px 14px;border-radius:10px;text-align:center;pointer-events:none}
 #cap.on{opacity:1;transform:translate(-50%,0)}#cap b{color:var(--gold);display:block;font-size:15px}#cap span{font-size:14px;line-height:1.4;display:block}
 </style>
-<div id="app"><div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas>
+<div id="app"><div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas><button id="skip">跳過</button>
 <div id="hud"><div><div class="nm" id="n0"></div><div class="bar"><i id="l0"></i><i id="h0"></i></div><div id="pips"><i></i><i></i><i></i><i></i><i></i></div></div><div id="tm" class="big">90</div><div class="r"><div class="nm" id="n1"></div><div class="bar"><i id="l1"></i><i id="h1"></i></div><div id="ev"></div></div></div>
 <div id="sys"><button id="snd">音樂 開</button><button id="quit">離開</button></div>
 <div id="cap"><b></b><span></span></div></div>
@@ -107,5 +109,5 @@ input{font:inherit;font-weight:700;font-size:16px;width:11.5em;padding:8px 10px;
 </style>
 <section id="book" class="scr"><header><h2>招式圖鑑</h2><button id="bx">關閉</button></header><div id="list"></div></section>
 <script src="three.min.js"></script>
-<script src="app.js?v=bce2fd24"></script>
+<script src="app.js?v=240b9021"></script>
 </body></html>
