@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>學務主任 依法出招</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="學務主任(美美主任) 依法出招">
+<meta property="og:description" content="學務主任的抒壓對打遊戲，手機打開就能玩">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=WD+XL+Lubrifont+TC&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#1d1420;--plum:#3a1f3f;--coral:#ff5a3c;--paper:#fff4e0;--jade:#19b89a;--gold:#ffc93c;--tt:"WD XL Lubrifont TC","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:500 16px/1.55 "Noto Sans TC","PingFang TC","Noto Sans CJK TC",sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;font-weight:900;color:var(--ink);background:var(--paper);border:0;border-radius:12px;min-height:46px;padding:8px 18px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 #0006}
+button:active,button.dn{transform:translateY(3px);box-shadow:0 1px 0 #0006}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--coral);color:#fff}
+h1,h2,.big{font-family:var(--tt);font-weight:900;line-height:1.05;margin:0}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:grid}
+#gl,#ov{position:absolute;inset:0;width:100%;height:100%;display:block}#ov{pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#stage{position:relative;overflow:hidden;touch-action:none}
+#hud{position:absolute;inset:8px 10px auto;display:none;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;max-width:1040px;margin:auto}
+.play #hud{display:grid}
+.nm{font-weight:900;font-size:15px;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 2px #000}
+.bar{position:relative;height:15px;background:#0009;transform:skewX(-14deg);overflow:hidden;border:2px solid #fff}
+.bar i{position:absolute;inset:0;transform-origin:left}.bar i:first-child{background:#fff;transition:transform .5s .2s}.bar i+i{background:linear-gradient(90deg,#19b89a,#8dffd9)}
+.r{text-align:right}.r .bar{transform:skewX(14deg)}.r .bar i{transform-origin:right}.r .bar i+i{background:linear-gradient(90deg,#ffc93c,#ff3c2c)}
+#pips{display:flex;gap:4px;margin-top:5px}#pips i{width:15px;height:9px;background:#0008;transform:skewX(-14deg);border:1.5px solid #fff}#pips i.f{background:var(--gold)}
+#tm{font-size:30px;text-align:center;text-shadow:0 2px 6px #000}
+#ev{font-size:13px;font-weight:700;margin-top:3px;text-shadow:0 1px 3px #000}
+#sys{position:absolute;right:10px;top:66px;display:none;gap:6px}.play #sys{display:flex}#sys button{min-height:36px;font-size:13px;padding:2px 10px;background:#0007;color:#fff;box-shadow:none}
+#cap{position:absolute;left:50%;bottom:10px;width:min(94%,560px);transform:translate(-50%,12px);opacity:0;transition:.2s;background:#1d1420e8;border-left:0;padding:8px 14px;border-radius:10px;text-align:center;pointer-events:none}
+#cap.on{opacity:1;transform:translate(-50%,0)}#cap b{color:var(--gold);display:block;font-size:15px}#cap span{font-size:14px;line-height:1.4;display:block}
+</style>
+<div id="app"><div id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas>
+<div id="hud"><div><div class="nm" id="n0"></div><div class="bar"><i id="l0"></i><i id="h0"></i></div><div id="pips"><i></i><i></i><i></i><i></i><i></i></div></div><div id="tm" class="big">90</div><div class="r"><div class="nm" id="n1"></div><div class="bar"><i id="l1"></i><i id="h1"></i></div><div id="ev"></div></div></div>
+<div id="sys"><button id="snd">聲音 開</button><button id="quit">離開</button></div>
+<div id="cap"><b></b><span></span></div></div>
+<style>
+#pad{display:none;background:linear-gradient(#3a1f3f,#1d1420);padding:8px 10px 14px;gap:9px;touch-action:none}.play #pad{display:grid}
+#cards{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:8px;max-width:640px;width:100%;margin:auto}
+.card{position:relative;padding:5px 4px 6px;min-height:62px;line-height:1.22;display:grid;align-content:center;touch-action:none;overflow:hidden;font-size:15px;border-radius:11px}
+.card small{font-size:12px;font-weight:700;opacity:.85;display:block}.card u{position:absolute;inset:auto 0 0;height:5px;background:#0003;text-decoration:none}.card u::after{content:"";position:absolute;inset:0;background:currentColor;transform:scaleX(var(--p,0));transform-origin:left}
+#c0{background:#c9f5e6}#c1{background:#ffe08a}#c2{background:#ff7a5c;color:#fff}.card.no{filter:saturate(.25) brightness(.62)}
+#c2.rdy{animation:gl .6s infinite alternate}@keyframes gl{to{background:#ffd23c;color:#1d1420}}
+#mv{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1.5fr;grid-template-rows:repeat(2,clamp(50px,7.6vh,62px));gap:8px;max-width:640px;width:100%;margin:auto}
+#mv button{min-height:0;padding:0;font-size:18px;touch-action:none;border-radius:16px}#kL,#kR,#kA{grid-row:span 2}#kL,#kR{font-size:26px!important}#kU{grid-area:1/3}#kG{grid-area:2/3;background:#bfe6ff}#kA{grid-area:1/4/3/5;background:var(--jade);color:#06231d;font-size:19px!important}
+#keys{display:none;font-size:13px;text-align:center}
+@media(hover:hover) and (pointer:fine){#keys{display:block}#mv{display:none}}
+@media(orientation:landscape) and (max-height:520px) and (pointer:coarse){#app{grid-template-rows:1fr}.play #pad{position:absolute;inset:auto 0 0;background:none;display:block;padding:0;height:0}#cards{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:min(46vw,400px);opacity:.93}.card{min-height:54px;font-size:14px}#mv{position:absolute;bottom:8px;left:12px;right:12px;width:auto;max-width:none;grid-template-columns:72px 72px 1fr 68px 96px;grid-template-rows:54px 54px;pointer-events:none;opacity:.9}#mv button{pointer-events:auto}#kU{grid-area:1/4}#kG{grid-area:2/4}#kA{grid-area:1/5/3/6}#cap{bottom:76px;width:min(60%,480px)}}
+</style>
+<div id="pad"><div id="cards"><button class="card" id="c0"></button><button class="card" id="c1"></button><button class="card" id="c2"></button></div>
+<div id="mv"><button id="kL" aria-label="向左">◀</button><button id="kR" aria-label="向右">▶</button><button id="kU">跳</button><button id="kG">擋</button><button id="kA">口頭糾正</button></div>
+<div id="keys">方向鍵移動，上跳、下擋　Z 口頭糾正　A 小招　S 中招　D 大招</div></div></div>
+<style>
+#home{pointer-events:none;align-content:space-between;padding:clamp(18px,5vh,54px) 18px clamp(16px,3vh,34px);justify-items:center;text-align:center;background:linear-gradient(#1d142099,#0000 34%,#0000 52%,#1d1420f2 82%)}
+#home>*{pointer-events:auto}#home h1{font-size:clamp(50px,15vw,116px);color:#fff;text-shadow:0 5px 0 var(--coral),0 10px 24px #000a}#home h1 span{display:block;font-size:.46em;color:var(--gold);text-shadow:0 3px 0 #0008;margin-bottom:.12em}
+#by{position:absolute;right:12px;bottom:max(8px,env(safe-area-inset-bottom));font-size:13px;font-weight:700;opacity:.9}#home{padding-bottom:38px!important}#home .b{display:grid;gap:10px;justify-items:center}#home label{font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+input{font:inherit;font-weight:700;font-size:16px;width:11.5em;padding:8px 10px;border-radius:10px;border:2px solid #fff8;background:#0007;color:#fff;text-align:center;user-select:text;-webkit-user-select:text}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#home .row button{font-size:17px;padding:8px 14px}#home p{margin:0;font-size:13px;max-width:32em}
+@media(orientation:landscape) and (max-height:520px){#home{padding-top:10px}#home h1{font-size:58px}#pick h2{font-size:22px}#pf{gap:6px;padding-bottom:8px}#pd{min-height:0}#pg{grid-template-columns:repeat(7,minmax(0,1fr))!important}#pg button{min-height:38px;font-size:13px}}
+#msg{place-items:center;background:#1d1420cc;text-align:center;padding:18px;overflow:auto;z-index:5}#msg .big{font-size:clamp(38px,11vw,76px);color:var(--gold)}#msg p{margin:10px auto;max-width:26em;font-weight:700}#msg .q{font-size:19px}
+</style>
+<section id="home" class="scr on"><h1><span id="ht">學務主任(美美主任)</span>依法出招</h1>
+<div class="b"><label for="hn">主角名字<input id="hn" maxlength="12" autocomplete="off"></label><div class="row"><button id="go" class="go">開始闖關</button><button id="fr">自選對手</button><button id="bk">招式圖鑑</button></div><p>打掉的是「火氣」。有些牌是紅線，想清楚再出。對手都是虛構類型。</p></div><b id="by">設計者：陳柏宇</b></section>
+<section id="msg" class="scr"></section>
+<style>
+#pick{grid-template-rows:auto 1fr auto;pointer-events:none;background:linear-gradient(#1d1420cc,#0000 22%,#0000 40%,#1d1420f5 66%)}#pick>*{pointer-events:auto}
+#pick header{display:flex;align-items:center;gap:12px;padding:12px 14px}#pick h2{font-size:28px}
+#pf{padding:0 14px 16px;max-width:760px;width:100%;margin:auto;display:grid;gap:10px;grid-row:3}#pn{font-size:clamp(34px,9vw,54px);color:var(--gold)}#pd{margin:0;font-size:15px;line-height:1.45;min-height:44px}
+#pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#pg button{padding:4px;min-height:42px;font-size:15px;background:#ffffff26;color:#fff;box-shadow:none}#pg .st{border-bottom:4px solid var(--jade)}#pg .pa{border-bottom:4px solid var(--coral)}#pg button:disabled{opacity:.3}#pg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+@media(min-width:700px){#pg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card.sp{background:#c9b8ff;color:#1d1420}
+</style>
+<section id="pick" class="scr"><header><button id="pbk">返回</button><h2 id="pt"></h2></header><div id="pf"><div><div id="pn" class="big"></div><p id="pd"></p></div><div id="pg"></div><button id="pok" class="go">就選這位</button></div></section>
+<style>
+#book{background:var(--paper);color:var(--ink);grid-template-rows:auto minmax(0,1fr);z-index:6;color-scheme:light}
+#book header{display:flex;gap:12px;align-items:center;padding:12px 16px;background:var(--coral);color:#fff}#book h2{font-size:30px;flex:1}
+#list{overflow:auto;padding:14px 16px 40px;user-select:text;-webkit-user-select:text}#list>*{max-width:900px;margin-inline:auto}
+#list h3{font:900 24px/1.2 var(--tt);margin:22px auto 8px}#list h3 em{font-style:normal;font-size:15px;font-family:"Noto Sans TC",sans-serif;margin-left:8px}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:4px 22px}.sk div{padding:9px 0;border-bottom:1px solid #1d142030}.sk b{font-size:17px}.sk a,#list li a{color:#a32c14}.sk span{display:block;font-size:14px;font-weight:700}.sk p{margin:2px 0 0;font-size:15px;line-height:1.5}
+#list li{margin:6px 0}
+</style>
+<section id="book" class="scr"><header><h2>招式圖鑑</h2><button id="bx">關閉</button></header><div id="list"></div></section>
+<script src="three.min.js"></script>
+<script src="app.js"></script>
+</body></html>
