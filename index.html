@@ -97,6 +97,7 @@ input{font:inherit;font-weight:700;font-size:16px;width:11.5em;padding:8px 10px;
 #pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#pg button{padding:4px;min-height:42px;font-size:15px;background:#ffffff26;color:#fff;box-shadow:none}#pg .st{border-bottom:4px solid var(--jade)}#pg .pa{border-bottom:4px solid var(--coral)}#pg button:disabled{opacity:.3}#pg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 @media(min-width:700px){#pg{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .card.key{box-shadow:inset 0 0 0 3px #ffb400,0 0 12px #ffc93c}.card.key small{opacity:1;color:#7a2a00}#c2.key small{color:#fff6c0}.kl{text-align:left;padding-left:1.2em;line-height:1.6}
+#kA[data-m=cut]{background:#ffc93c;color:#3a1a00;animation:gl2 .25s infinite alternate}@keyframes gl2{to{background:#fff3c0}}#kA[data-m=near]{background:#8fe3a8}#kA[data-m=far]{background:#7fd0ff}#kA[data-m=tired],#kA[data-m=fin]{background:#6b5f78;color:#fff}@media(prefers-reduced-motion:reduce){#kA[data-m=cut]{animation:none}}
 .card.sp{background:#c9b8ff;color:#1d1420}
 </style>
 <section id="pick" class="scr"><header><button id="pbk">返回</button><h2 id="pt"></h2></header><div id="pf"><div><div id="pn" class="big"></div><p id="pd"></p></div><div id="pg"></div><button id="pok" class="go">就選這位</button></div></section>
@@ -110,5 +111,5 @@ input{font:inherit;font-weight:700;font-size:16px;width:11.5em;padding:8px 10px;
 </style>
 <section id="book" class="scr"><header><h2>招式圖鑑</h2><button id="bx">關閉</button></header><div id="list"></div></section>
 <script src="three.min.js"></script>
-<script src="app.js?v=c4406f71"></script>
+<script src="app.js?v=23c70c74"></script>
 </body></html>
